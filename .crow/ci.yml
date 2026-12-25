@@ -1,0 +1,12 @@
+when:
+  - event: pull_request
+  - event: push
+    branch: main
+
+steps:
+  - name: check
+    image: python:3.12-bookworm
+    commands:
+      - "python -m py_compile release.py art/make_art.py"
+      - "for f in meta.json pack-config/config/modpack-update-checker/config.json; do python -m json.tool $$f > /dev/null; done"
+      - "python release.py --help"
